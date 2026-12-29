@@ -1,38 +1,47 @@
-📌 Description:
-This project demonstrates a complete machine learning pipeline to classify iris flowers into three species — Setosa, Versicolor, and Virginica — using the Random Forest Classifier from scikit-learn.
+# Iris Flower Classification — Random Forest
 
-The Iris dataset is a classic dataset in the field of machine learning and statistics, consisting of 150 samples and 4 numerical features (sepal length, sepal width, petal length, petal width).
+**A complete supervised-learning walkthrough on the Iris dataset with scikit-learn — and an in-browser demo powered by the exported model.**
 
-🔍 Project Objectives:
-Load and explore the Iris dataset
+[Live demo](https://meligy45002.github.io/CodeAlpha_Iris-Flower-Classification-RandomForest/) · [Notebook](Iris_flower_classification.ipynb)
 
-Visualize feature relationships using Seaborn pairplots
+## Overview
 
-Preprocess and split data into training and testing sets
+Classifies iris flowers into **Setosa**, **Versicolor** or **Virginica** from four measurements (sepal length/width, petal length/width) using a 100-tree `RandomForestClassifier(random_state=1)`.
 
-Train a Random Forest classifier
+| Metric | Value |
+| --- | --- |
+| Test accuracy | **0.9556** (43 / 45 held-out flowers) |
+| Split | 70 / 30 (`random_state=1`) |
+| Per-class F1 | Setosa 1.00 · Versicolor 0.94 · Virginica 0.92 |
+| Top features | Petal width (0.435) and petal length (0.413) |
 
-Evaluate model performance using accuracy score and classification report
+## What the notebook does
 
-Analyze and visualize feature importance
+1. Loads `sklearn.datasets.load_iris()` into a pandas DataFrame (150 samples, 4 numeric features, 3 classes).
+2. Visualises feature relationships with a Seaborn pairplot coloured by species.
+3. Splits 70/30 with a fixed random seed for reproducibility.
+4. Trains a Random Forest (100 trees) and reports accuracy plus a per-class classification report.
+5. Plots feature importances — petal dimensions carry nearly all the signal.
 
-🧰 Tools & Technologies Used:
-🐍 Python
+## Live demo
 
-📊 Pandas, NumPy
+The [project page](https://meligy45002.github.io/CodeAlpha_Iris-Flower-Classification-RandomForest/) embeds the same trained model exported to JSON. Move the sliders (or load a Setosa / Virginica example) and the page walks all 100 decision trees locally in JavaScript to show class vote shares. No server or API key is involved.
 
-🎨 Seaborn, Matplotlib
+## How to run
 
-🤖 Scikit-learn (RandomForestClassifier, train_test_split, metrics)
+```bash
+pip install -r requirements.txt
+jupyter notebook Iris_flower_classification.ipynb
+```
 
-📈 Model Performance:
-Achieved over 95% accuracy on the test set.
+## Scope & limitations
 
-Feature importance plot shows that petal length and petal width are the most influential features in predicting the flower species.
+Iris is a small, clean teaching dataset, so near-ceiling accuracy is expected and should not be compared with results on messy real-world data.
 
-🎯 Key Takeaways:
-Learned how to implement and evaluate a supervised machine learning classification task.
+## Tech stack
 
-Gained hands-on experience with data visualization, model training, testing, and feature analysis.
+`Python` · `pandas` · `NumPy` · `Matplotlib` · `Seaborn` · `scikit-learn` · Jupyter
 
-Built a reproducible and interpretable ML workflow suitable for real-world datasets.
+## License
+
+[MIT](LICENSE)
